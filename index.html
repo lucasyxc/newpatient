@@ -179,6 +179,103 @@
             margin: 10px 0;
         }
 
+        /* 表单样式 */
+        .form-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .form-section h4 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .patient-form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+
+                 .form-group {
+             margin-bottom: 20px;
+         }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 6px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4facfe;
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #adb5bd;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-start;
+            margin-top: 25px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3d8bfd 0%, #00d4e0 100%);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #5a6268 0%, #343a40 100%);
+        }
+
+        .form-error {
+            color: #d32f2f;
+            font-size: 0.85em;
+            margin-top: 5px;
+        }
+
+        .form-success {
+            color: #388e3c;
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
         @media (max-width: 768px) {
             .container {
                 margin: 10px;
@@ -207,6 +304,20 @@
                 margin-left: 0;
                 margin-top: 5px;
             }
+            
+                         /* 移动端表单样式 */
+             .form-group {
+                 margin-bottom: 15px;
+             }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .patient-form {
+                padding: 15px;
+            }
         }
     </style>
 </head>
@@ -218,28 +329,53 @@
         </div>
         
         <div class="content">
-            <div class="info-card">
+            <div class="info-card" style="display: none;">
                 <h3>📋 URL参数信息</h3>
                 <div id="urlParams"></div>
             </div>
             
             <div class="info-card">
-                <h3>👤 患者基本信息</h3>
-                <div id="patientInfo"></div>
-            </div>
-            
-            <div class="info-card">
-                <h3>🔍 眼科检查记录</h3>
-                <div id="eyeExamInfo"></div>
-            </div>
-            
-            <div class="api-section">
-                <h3>🌐 后端API测试</h3>
-                <p>测试与阿里服务器后端的连接</p>
-                <button class="btn" onclick="testBackendConnection()">测试连接</button>
-                <button class="btn" onclick="getPatientData()">获取患者数据</button>
-                <button class="btn" onclick="clearResponse()">清空响应</button>
-                <div id="responseArea" class="response-area" style="display: none;"></div>
+                <h3>👤 患者信息输入</h3>
+                
+                <!-- 患者信息输入表单 -->
+                <div class="form-section">
+                    
+                                         <form id="patientForm" class="patient-form">
+                         <div class="form-group">
+                             <label for="name">患者姓名 *</label>
+                             <input type="text" id="name" name="name" required placeholder="请输入患者姓名">
+                         </div>
+                         
+                         <div class="form-group">
+                             <label for="phone">联系电话 *</label>
+                             <input type="tel" id="phone" name="phone" required placeholder="请输入联系电话">
+                         </div>
+                         
+                         <div class="form-group">
+                             <label for="gender">性别 *</label>
+                             <select id="gender" name="gender" required>
+                                 <option value="">请选择性别</option>
+                                 <option value="男">男</option>
+                                 <option value="女">女</option>
+                             </select>
+                         </div>
+                         
+                         <div class="form-group">
+                             <label for="birthDate">出生日期 *</label>
+                             <input type="date" id="birthDate" name="birthDate" required>
+                         </div>
+                         
+                         <div class="form-group">
+                             <label for="createDate">首诊日期 *</label>
+                             <input type="date" id="createDate" name="createDate" required>
+                         </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">保存信息</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetForm()">重置表单</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -248,8 +384,6 @@
         // 页面加载完成后执行
         document.addEventListener('DOMContentLoaded', function() {
             displayUrlParams();
-            displayPatientInfo();
-            displayEyeExamInfo();
         });
 
         // 获取URL参数
@@ -289,14 +423,21 @@
             const params = getUrlParams();
             const container = document.getElementById('patientInfo');
             
-            // 模拟患者信息，实际应用中可以从后端获取
+            // 获取患者信息，优先使用URL参数
             const patientData = {
-                name: params.name || '张三',
-                age: params.age || '35',
-                gender: params.gender || '男',
-                phone: params.phone || '138****8888',
+                name: params.name || '未知患者',
+                phone: params.phone || '未知',
+                gender: params.gender || '未知',
+                birthDate: params.birthDate || '未知',
+                createDate: params.createDate || '未知',
                 status: params.status || 'active'
             };
+            
+            // 计算年龄
+            let age = '未知';
+            if (patientData.birthDate && patientData.birthDate !== '未知') {
+                age = calculateAge(patientData.birthDate) + '岁';
+            }
             
             const statusClass = patientData.status === 'active' ? 'status-active' : 
                               patientData.status === 'pending' ? 'status-pending' : 'status-inactive';
@@ -308,7 +449,7 @@
                 </div>
                 <div class="info-item">
                     <span class="info-label">年龄:</span>
-                    <span class="info-value">${patientData.age}岁</span>
+                    <span class="info-value">${age}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">性别:</span>
@@ -317,6 +458,14 @@
                 <div class="info-item">
                     <span class="info-label">联系电话:</span>
                     <span class="info-value">${patientData.phone}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">出生日期:</span>
+                    <span class="info-value">${patientData.birthDate}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">首诊日期:</span>
+                    <span class="info-value">${patientData.createDate}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">状态:</span>
@@ -457,6 +606,219 @@
         // 导出函数供外部调用
         window.updateUrlParam = updateUrlParam;
         window.getUrlParams = getUrlParams;
+
+        // 表单处理功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化表单
+            initializeForm();
+            
+            // 绑定表单提交事件
+            const form = document.getElementById('patientForm');
+            if (form) {
+                form.addEventListener('submit', handleFormSubmit);
+            }
+        });
+
+        // 初始化表单
+        function initializeForm() {
+            const params = getUrlParams();
+            
+            // 如果URL中有参数，自动填充表单
+            if (params.name) document.getElementById('name').value = params.name;
+            if (params.phone) document.getElementById('phone').value = params.phone;
+            if (params.gender) document.getElementById('gender').value = params.gender;
+            if (params.birthDate) document.getElementById('birthDate').value = params.birthDate;
+            if (params.createDate) document.getElementById('createDate').value = params.createDate;
+            
+            // 如果没有首诊日期，默认设置为今天（使用本地时间）
+            if (!params.createDate) {
+                const today = new Date();
+                const year = today.getFullYear();
+                const month = String(today.getMonth() + 1).padStart(2, '0');
+                const day = String(today.getDate()).padStart(2, '0');
+                const todayString = `${year}-${month}-${day}`;
+                document.getElementById('createDate').value = todayString;
+            }
+        }
+
+        // 处理表单提交
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const patientData = {
+                name: formData.get('name'),
+                phone: formData.get('phone'),
+                gender: formData.get('gender'),
+                birthDate: formData.get('birthDate'),
+                createDate: formData.get('createDate')
+            };
+            
+            // 验证数据
+            if (!validatePatientData(patientData)) {
+                return;
+            }
+            
+            try {
+                // 显示提交状态
+                const submitBtn = event.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = '保存中...';
+                submitBtn.disabled = true;
+                
+                // 这里可以调用后端API保存数据
+                // await savePatientData(patientData);
+                
+                // 模拟保存成功
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // 更新URL参数
+                updateUrlParamsFromForm(patientData);
+                
+                // 显示成功消息
+                showFormMessage('患者信息保存成功！', 'success');
+                
+                // 刷新显示
+                displayPatientInfo();
+                
+            } catch (error) {
+                showFormMessage('保存失败：' + error.message, 'error');
+            } finally {
+                // 恢复按钮状态
+                const submitBtn = event.target.querySelector('button[type="submit"]');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+                 // 验证患者数据
+         function validatePatientData(data) {
+             const errors = [];
+             
+             // 验证姓名
+             if (!data.name || data.name.trim().length < 2) {
+                 errors.push('患者姓名至少需要2个字符');
+             }
+             
+             // 验证电话号码：必须是11位数字
+             if (!data.phone) {
+                 errors.push('请输入联系电话');
+             } else if (!/^\d{11}$/.test(data.phone)) {
+                 errors.push('电话号码必须是11位数字');
+             }
+             
+             // 验证性别：必须是男或女
+             if (!data.gender) {
+                 errors.push('请选择性别');
+             } else if (data.gender !== '男' && data.gender !== '女') {
+                 errors.push('性别必须是男或女');
+             }
+             
+             // 验证出生日期
+             if (!data.birthDate) {
+                 errors.push('请选择出生日期');
+             }
+             
+             // 验证首诊日期
+             if (!data.createDate) {
+                 errors.push('请选择首诊日期');
+             }
+             
+             // 检查日期逻辑
+             if (data.birthDate && data.createDate) {
+                 const birthDate = new Date(data.birthDate);
+                 const createDate = new Date(data.createDate);
+                 const today = new Date();
+                 
+                 if (birthDate >= today) {
+                     errors.push('出生日期不能是今天或未来日期');
+                 }
+                 
+                 if (createDate > today) {
+                     errors.push('首诊日期不能是未来日期');
+                 }
+                 
+                 if (createDate < birthDate) {
+                     errors.push('首诊日期不能早于出生日期');
+                 }
+             }
+             
+             if (errors.length > 0) {
+                 showFormMessage(errors.join('<br>'), 'error');
+                 return false;
+             }
+             
+             return true;
+         }
+
+        // 从表单更新URL参数
+        function updateUrlParamsFromForm(patientData) {
+            const url = new URL(window.location);
+            
+            // 更新URL参数
+            url.searchParams.set('name', patientData.name);
+            url.searchParams.set('phone', patientData.phone);
+            url.searchParams.set('gender', patientData.gender);
+            url.searchParams.set('birthDate', patientData.birthDate);
+            url.searchParams.set('createDate', patientData.createDate);
+            
+            // 更新浏览器历史
+            window.history.pushState({}, '', url);
+        }
+
+        // 显示表单消息
+        function showFormMessage(message, type) {
+            // 移除之前的消息
+            const existingMessage = document.querySelector('.form-message');
+            if (existingMessage) {
+                existingMessage.remove();
+            }
+            
+            // 创建新消息
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `form-message form-${type}`;
+            messageDiv.innerHTML = message;
+            
+            // 插入到表单后面
+            const form = document.getElementById('patientForm');
+            form.parentNode.insertBefore(messageDiv, form.nextSibling);
+            
+            // 自动隐藏消息
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // 重置表单
+        function resetForm() {
+            const form = document.getElementById('patientForm');
+            form.reset();
+            
+            // 重新初始化表单
+            initializeForm();
+            
+            // 移除消息
+            const message = document.querySelector('.form-message');
+            if (message) {
+                message.remove();
+            }
+        }
+
+        // 计算年龄
+        function calculateAge(birthDate) {
+            const today = new Date();
+            const birth = new Date(birthDate);
+            let age = today.getFullYear() - birth.getFullYear();
+            const monthDiff = today.getMonth() - birth.getMonth();
+            
+            if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+                age--;
+            }
+            
+            return age;
+        }
     </script>
 </body>
 </html>
